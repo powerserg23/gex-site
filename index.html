@@ -333,14 +333,15 @@ function tiles() {
   const delta = (a, b) => (a != null && b != null) ? ((a - b >= 0 ? "+" : "−") + fmtP(Math.abs(a - b)) + " vs prev") : "";
   const dist = v => v == null ? "" : ((v - d.spot >= 0 ? "+" : "−") + fmtP(Math.abs(v - d.spot)) + " pts (" + ((v / d.spot - 1) * 100).toFixed(1) + "%) from spot");
   const em = d.expected_move || {};
+  const runners = c => (c && c.length > 1) ? " · next: " + c.slice(1).map(x => fmtP(x[0]) + " (" + fmtB(x[1]) + ")").join(", ") : "";
   const T = [
     ["Regime", `<span class="regime ${pos ? "pos" : "neg"}"><i class="sw" style="background:${pos ? "var(--pos)" : "var(--neg)"}"></i>${pos ? "Positive" : "Negative"}</span>`,
       pos ? "Dealers dampen moves" : "Dealers amplify moves"],
     ["Net GEX / 1%", fmtB(d.total_gex), "0DTE " + fmtB(d.zero_dte_gex) + (p.total_gex != null ? " · prev " + fmtB(p.total_gex) : "")],
     ["Spot", fmtP(d.spot), delta(d.spot, p.spot)],
     ["Gamma flip", fmtP(d.gamma_flip), dist(d.gamma_flip)],
-    ["Call wall", fmtP(d.call_wall), dist(d.call_wall), "--pos"],
-    ["Put wall", fmtP(d.put_wall), dist(d.put_wall), "--neg"],
+    ["Call wall", fmtP(d.call_wall), dist(d.call_wall) + runners(d.call_wall_candidates), "--pos"],
+    ["Put wall", fmtP(d.put_wall), dist(d.put_wall) + runners(d.put_wall_candidates), "--neg"],
     ["Expected move", em.straddle ? "±" + em.straddle.toFixed(0) : "—", em.range ? fmtP(em.range[0]) + " – " + fmtP(em.range[1]) + " · IV " + (em.atm_iv * 100).toFixed(1) + "%" : ""],
     ["0DTE walls", fmtP(d.zero_dte_put_wall) + " / " + fmtP(d.zero_dte_call_wall), "put / call"],
   ];
