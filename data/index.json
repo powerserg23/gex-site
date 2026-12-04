@@ -28,16 +28,16 @@
   },
   {
    "date": "2026-12-04",
-   "spot": 7406.41,
-   "total_gex": -17419378289.013634,
-   "zero_dte_gex": 10960964739.21187,
+   "spot": 7349.24,
+   "total_gex": -51688713563.90423,
+   "zero_dte_gex": -6835766654.858519,
    "regime": "negative",
-   "gamma_flip": 7445.3,
-   "call_wall": 7600.0,
+   "gamma_flip": 7463.5,
+   "call_wall": 7350.0,
    "put_wall": 7000.0,
-   "zero_dte_call_wall": 7420.0,
-   "zero_dte_put_wall": 7400.0,
-   "run_time_et": "2026-12-04T09:16-05:00"
+   "zero_dte_call_wall": 7350.0,
+   "zero_dte_put_wall": 7300.0,
+   "run_time_et": "2026-12-04T09:40-05:00"
   }
  ]
 }
