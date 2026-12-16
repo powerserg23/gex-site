@@ -64,6 +64,19 @@
    "zero_dte_call_wall": 7125.0,
    "zero_dte_put_wall": 7000.0,
    "run_time_et": "2026-12-11T09:44-05:00"
+  },
+  {
+   "date": "2026-12-16",
+   "spot": 6933.2,
+   "total_gex": -103320267108.19267,
+   "zero_dte_gex": -1608787738.7950406,
+   "regime": "negative",
+   "gamma_flip": 7339.7,
+   "call_wall": 7000.0,
+   "put_wall": 6800.0,
+   "zero_dte_call_wall": 7130.0,
+   "zero_dte_put_wall": 6700.0,
+   "run_time_et": "2026-12-16T10:18-05:00"
   }
  ]
 }
